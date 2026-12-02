@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salesforce Release & Certification Maintenance | Admin + Architect</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17243a;--muted:#58677d;--blue:#1264a3;--line:#dce5ef;--accent:#e8f3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial}
+header{background:linear-gradient(120deg,#092c4c,#1264a3);color:white;padding:34px max(22px,calc((100% - 1120px)/2))}
+header h1{margin:0;font-size:clamp(25px,4vw,42px);line-height:1.15}header p{max-width:900px;color:#e4f1ff}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.nav a,.btn{display:inline-block;background:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--blue);text-decoration:none;cursor:pointer}
+section,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 3px 14px #14395b0b}
+h2{margin:0 0 10px;color:#103e68}h3{color:#174d7b;margin-top:18px}.pill{display:inline-block;background:var(--accent);color:#12568c;padding:3px 9px;border-radius:20px;font-size:13px;margin:2px}
+.callout{border-left:4px solid #e5a000;background:#fff8e6;padding:12px 14px;border-radius:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.stat{background:#f5f9fd;border:1px solid var(--line);padding:14px;border-radius:10px}
+details{border:1px solid var(--line);border-radius:9px;margin:9px 0;padding:11px 13px;background:#fff}summary{cursor:pointer;font-weight:650;color:#164d7d}details p{margin:9px 0 2px}.qa{margin:10px 0}.release{border-top:4px solid #1976b9}.small{font-size:13px;color:var(--muted)}input[type=search]{width:100%;padding:12px;border:1px solid #b9c9da;border-radius:9px;font:inherit;margin:8px 0 14px}
+a{color:#1264a3}footer{color:var(--muted);font-size:13px;padding:18px}
+@media print{body{background:white}header{background:#fff;color:#111;padding:15px}header p{color:#333}.nav,.btn,input{display:none}section,.panel{box-shadow:none;break-inside:avoid}details{break-inside:avoid}details>*{display:block}}
+</style></head><body>
+<header><h1>Salesforce Release Catch‑Up<br>Admin + Platform Architect</h1>
+<p>Release-by-release study guide, high-yield maintenance knowledge checks, and an exam-oriented summary. Ordered oldest → newest, with a forward-looking next-release section.</p>
+<div><span class="pill">Winter ’26</span><span class="pill">Spring ’26</span><span class="pill">Summer ’26</span><span class="pill">Winter ’27 / next: Spring ’27</span></div></header>
+<main>
+<div class="nav"><a href="#map">Release map</a><a href="#winter26">Winter ’26</a><a href="#spring26">Spring ’26</a><a href="#summer26">Summer ’26</a><a href="#winter27">Winter ’27</a><a href="#next">Next release watch</a><a href="#qa">Maintenance Q&A</a><a href="#plan">Catch-up plan</a></div>
+<section id="map"><h2>How to study this</h2><div class="grid">
+<div class="stat"><strong>Admin lens</strong><p>Setup, Flow, security, data quality, adoption, release updates, user impact and rollback.</p></div>
+<div class="stat"><strong>Platform Architect lens</strong><p>Identity, sharing, integration boundaries, API lifecycle, metadata deployment, scale, observability and governance.</p></div>
+<div class="stat"><strong>Maintenance exam lens</strong><p>Know what changed, who can use it, whether it is GA/beta/pilot, what setup is required, and the security/architecture implication.</p></div></div>
+<div class="callout"><b>Scope note:</b> Salesforce release notes span many clouds and monthly product updates. This portal focuses on Admin + core Platform/Architect exam-relevant changes—not a verbatim catalog of every industry, commerce, marketing, or monthly Data 360 feature. Check the linked official notes for the complete product-specific inventory. Maintenance challenge wording and answer keys are not publicly reproduced here; these are original practice questions, not leaked or guaranteed exam questions.</div>
+</section>
+<section class="release" id="winter26"><h2>1. Winter ’26 — foundational platform & governance</h2><p><b>Release theme:</b> productivity, automation, security, platform readiness and agent/data governance.</p>
+<ul>
+<li><b>Setup & admin UX:</b> redesigned Setup Home; improved list-view configuration and multi-column sorting. Admin impact: update enablement materials and validate user navigation.</li>
+<li><b>Flow:</b> automated approvals/orchestration enhancements; more integration choices through MuleSoft for Flow. Architect takeaway: use Flow for declarative orchestration, but keep complex transactional logic and reusable integration contracts appropriately layered.</li>
+<li><b>Security & identity:</b> expanded Data Detect scanning; agent activity visibility through real-time events; external client app credential lifecycle improvements; JWT token timeout options; identity-verification registration controls.</li>
+<li><b>Encryption & audit:</b> database encryption GA; Field Audit Trail retention policy capabilities; broader Shield/event data visibility. Verify licensing, retention, and compliance configuration.</li>
+<li><b>API/deployment:</b> metadata deployment reliability/status visibility and testing API improvements; review SOAP/API authentication changes and legacy URL updates before integrations break.</li>
+<li><b>Data 360 & AI:</b> deeper grounding and Data 360 platform capabilities; validate consent, access controls, data freshness, and agent action boundaries before enabling.</li>
+</ul>
+<p><a href="https://help.salesforce.com/s/articleView?language=en_US&nocache=https%3A%2F%2Fhelp.salesforce.com%2Fs%2FarticleView%3Flanguage%3Den_US%26id%3Drelease-notes.salesforce_release_notes.htm%26release%3D258%26type%3D5" target="_blank">Official Winter ’26 Release Notes</a></p>
+<h3>Winter ’26 exam-ready checks</h3>
+<details><summary>Q: What should an architect do before enabling a security release update?</summary><p><b>A:</b> Identify affected customizations/integrations, review release-update status and deadline, test in preview sandbox, assess behavior/security, remediate, then enable and monitor. Don’t blindly activate in production.</p></details>
+<details><summary>Q: Data Detect and Event Monitoring solve the same problem?</summary><p><b>A:</b> No. Data Detect discovers/classifies sensitive data patterns; event monitoring provides activity telemetry for investigation and controls. Use both as complementary governance layers.</p></details>
+<details><summary>Q: What is the architecture value of metadata deployment state/size visibility?</summary><p><b>A:</b> Better pipeline observability and failure diagnosis: inspect deployment status, isolate dependency/size problems, and improve promotion reliability rather than relying on opaque manual deploys.</p></details>
+<details><summary>Q: How should an org prepare for API and host-name changes?</summary><p><b>A:</b> Inventory endpoint hard-coding, update to supported canonical URLs/API versions, test Named Credentials and connected integrations, monitor authentication and callout errors, and plan version retirement.</p></details>
+</section>
+<section class="release" id="spring26"><h2>2. Spring ’26 — admin, experience, mobile and agentic capabilities</h2>
+<p><b>Release theme:</b> human + agent collaboration, easier configuration, stronger site discoverability and platform controls.</p>
+<ul>
+<li><b>Setup with Agentforce (Beta):</b> AI assistance for Setup tasks. Treat beta as opt-in and validate generated recommendations/actions against least privilege and change control.</li>
+<li><b>Flow & automation:</b> more orchestration/integration capabilities and improved admin navigation; Flow notes moved under Automation. Keep fault paths, limits, transaction boundaries and idempotency in design reviews.</li>
+<li><b>Experience Cloud:</b> generative-engine optimization (GEO) support for AI search discoverability; expanded HTML allowlists/standard LWR components; custom property types/editors GA. Review accessibility, CSP, sanitization and public-site exposure.</li>
+<li><b>Security:</b> connected app creation disabled by default in orgs; legacy host-name redirections end; Salesforce Backup & Recover native app; privacy request support for Right to Be Forgotten.</li>
+<li><b>Mobile:</b> SSO improvements, task notifications and mobile/offline-ready LWC capabilities. Architect: validate offline data model, sync conflict strategy and device trust.</li>
+<li><b>Data 360:</b> updates may publish monthly; use monthly notes as well as seasonal notes for feature availability and schema changes.</li>
+<li><b>Agentforce naming:</b> Sales Cloud and Service Cloud are increasingly presented as Agentforce Sales/Service. Product naming changes do not automatically mean underlying architecture or licenses are interchangeable.</li>
+</ul>
+<p><a href="https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm&language=en_US&release=260&type=5" target="_blank">Official Spring ’26 Release Notes</a></p>
+<h3>Spring ’26 exam-ready checks</h3>
+<details><summary>Q: Connected app creation is disabled by default. What is the correct admin response?</summary><p><b>A:</b> Prefer modern External Client Apps / approved integration patterns where applicable, review business need and security, grant only authorized admin access, document exceptions, and test OAuth scopes/secret management. Don’t re-enable broadly just to unblock a developer.</p></details>
+<details><summary>Q: What must be evaluated before deploying a custom LWR component with expanded HTML capabilities?</summary><p><b>A:</b> Sanitization and trusted content, CSP, XSS exposure, accessibility, performance, component support, and whether the content is public or authenticated.</p></details>
+<details><summary>Q: GEO for Experience Cloud means what?</summary><p><b>A:</b> Improve the structure and discoverability of site content for generative/AI-powered search. It is not a guarantee that an AI engine will index or cite the site; publish authoritative, well-structured, accessible content.</p></details>
+<details><summary>Q: How do mobile/offline LWCs change solution design?</summary><p><b>A:</b> Design for cached data, offline constraints, sync/reconciliation, error states, device security, and reduced network availability. Not every browser-based component is automatically offline-compatible.</p></details>
+</section>
+<section class="release" id="summer26"><h2>3. Summer ’26 — current-year follow-through</h2>
+<p><b>Release theme:</b> Agentic Enterprise, expanded AI productivity and human-agent collaboration. Study the Admin/Architect implications rather than memorizing marketing phrasing.</p>
+<ul>
+<li><b>Admin governance:</b> inspect release updates, new permissions, feature activation requirements, agent/action access, and changes to default behavior in your org’s release matrix.</li>
+<li><b>Flow / agent automation:</b> evaluate new actions and orchestration patterns for deterministic outcomes, fault handling, retries, and human approval on sensitive operations.</li>
+<li><b>Data & AI:</b> ground agents in approved records/knowledge, honor sharing and field-level security, evaluate answer quality, citations, and data freshness.</li>
+<li><b>Architect readiness:</b> regression-test Apex, Flow, integrations, Experience sites and managed packages; check API versions, limits, deprecations, and monthly Data 360/Service changes.</li>
+<li><b>Maintenance:</b> Trailhead lists Summer ’26 modules for several credentials (including MuleSoft Platform Architect); check your own credential’s maintenance cycle/status rather than assuming every cert shares one badge.</li>
+</ul>
+<p><a href="https://www.salesforce.com/products/innovation/releases/" target="_blank">Salesforce release hub (Summer ’26 and current releases)</a></p>
+<p class="small">Summer ’26 feature bullets here are a high-level study synthesis. Open the official release notes and filter by Salesforce Overall, Customization, Automation, Development, Security/Identity, and API for exact feature-level details.</p>
+</section>
+<section class="release" id="winter27"><h2>4. Winter ’27 — latest release horizon</h2>
+<p>Salesforce’s release hub currently lists Winter ’27 as the latest seasonal release. Its headline direction is trusted, measurable AI, agents that understand business context, cross-system work, automation and industry capabilities.</p>
+<ul>
+<li><b>Admin checklist:</b> review release notes + release note changes, release updates, feature availability, permissions, and required configuration—not just the highlights blog.</li>
+<li><b>Agent readiness:</b> assess agent actions, data grounding, user/agent identity, access boundaries, audit trail, human handoff, and outcome evaluation.</li>
+<li><b>Platform architecture:</b> re-test integrations and API dependencies, deployment pipelines, custom metadata, Flow/Apex behavior, and Experience Cloud security.</li>
+<li><b>Operational readiness:</b> sandbox preview plan, regression suite, user communications, support runbook, telemetry and post-release monitoring.</li>
+</ul>
+<p><a href="https://www.salesforce.com/products/innovation/releases/" target="_blank">Official Winter ’27 release hub</a></p>
+</section>
+<section id="next"><h2>5. Next release — Spring ’27 watchlist (not yet a confirmed feature catalog)</h2>
+<div class="callout">As of this guide’s research date (December 2, 2026), Spring ’27 is the next seasonal cycle. Do not treat roadmap speculation as exam facts. Salesforce publishes preview details and release notes as the cycle approaches.</div>
+<ul>
+<li>Watch the Salesforce Trust maintenance calendar for your instance’s sandbox preview and production window.</li>
+<li>Check release notes for platform-wide changes, automation, identity/security, API/deprecation, deployment, and agent/data governance.</li>
+<li>Refresh your exam notes only after official release notes or the corresponding Trailhead maintenance module is published.</li>
+</ul>
+<p><a href="https://status.salesforce.com/maintenances" target="_blank">Trust maintenance calendar</a> · <a href="https://trailhead.salesforce.com/content/learn/trails/maintain-your-salesforce-certifications" target="_blank">Certification maintenance Trail</a></p>
+</section>
+<section id="qa"><h2>Maintenance-style practice Q&A — Admin + Architect</h2><p>Use these as concept checks. Click a question to reveal the answer.</p>
+<input id="search" type="search" placeholder="Filter questions: Flow, sharing, API, agent, release update…" oninput="filterQA()">
+<div id="questions">
+<div class="qa"><details><summary>Q1. A feature is marked Beta. What is the safe production posture?</summary><p>Confirm eligibility and limitations; opt in only with business approval; isolate from critical processes; test security, reliability and supportability; document exit/rollback. Beta is not equivalent to GA.</p></details></div>
+<div class="qa"><details><summary>Q2. What is the difference between automatically enabled and admin-opt-in release features?</summary><p>Automatic features take effect with the release and may require user communication/regression testing. Opt-in features require configuration, permission assignment or activation. Read “How and When Do Features Become Available?” for each item.</p></details></div>
+<div class="qa"><details><summary>Q3. How do you safely roll out a Flow change with high business impact?</summary><p>Use versioning and controlled activation; test positive, negative, bulk and fault scenarios; verify entry criteria and recursion; consider transaction/limits; stage rollout; monitor errors and provide a rollback to the prior active version.</p></details></div>
+<div class="qa"><details><summary>Q4. A user can see a record but not a field. Explain the access layers.</summary><p>Object permissions determine CRUD; record-level sharing determines which records; field-level security controls field visibility/editability. Also check restriction rules, muting/permission sets, page layout/UI and Apex sharing/security mode.</p></details></div>
+<div class="qa"><details><summary>Q5. Sharing recalculation is slow after a large data load. What do you investigate?</summary><p>Sharing model and criteria, skew/ownership distribution, rule complexity, group membership, recalculation jobs, lock contention, and whether temporary load strategy or deferred recalculation is supported. Avoid weakening access to improve performance.</p></details></div>
+<div class="qa"><details><summary>Q6. Named Credentials vs hard-coded endpoint and secrets?</summary><p>Use Named Credentials with External Credentials/principals for endpoint and authentication abstraction, secure credential storage, least-privilege scopes, and easier rotation. Avoid secrets in Apex, custom settings, URLs or logs.</p></details></div>
+<div class="qa"><details><summary>Q7. When is Platform Event or Change Data Capture appropriate?</summary><p>Use event-driven patterns for decoupled, near-real-time notification/change propagation. Define replay handling, idempotency, ordering assumptions, retention limits, subscriber monitoring and dead-letter/recovery behavior.</p></details></div>
+<div class="qa"><details><summary>Q8. What does idempotency mean in integration design?</summary><p>Repeating the same request does not create duplicate or inconsistent business effects. Use stable external IDs/correlation keys, upsert/deduplication, retry-safe operations and reconciliation.</p></details></div>
+<div class="qa"><details><summary>Q9. How should an AI agent respect Salesforce security?</summary><p>Run actions with explicit identity/authorization, enforce sharing and FLS, restrict tools and data sources, validate inputs/outputs, log actions, protect against prompt injection, and require approval for consequential changes.</p></details></div>
+<div class="qa"><details><summary>Q10. What is the architect’s checklist for Data 360 grounding?</summary><p>Source authorization, identity resolution, data quality/freshness, consent and purpose, mappings/transformations, retrieval relevance, row/field access, citation traceability, retention and evaluation.</p></details></div>
+<div class="qa"><details><summary>Q11. How do you approach API version retirement?</summary><p>Inventory consumers, inspect usage/telemetry, test supported version, update clients and contracts, communicate timeline, deploy progressively, monitor errors and retain a controlled fallback where supported.</p></details></div>
+<div class="qa"><details><summary>Q12. What should a release regression suite cover?</summary><p>Critical user journeys, Apex/Flow, CRUD/FLS/sharing, integrations/authentication, Experience Cloud, mobile/offline, managed packages, data migration, performance/limits, and key reports.</p></details></div>
+<div class="qa"><details><summary>Q13. When choose Flow vs Apex?</summary><p>Prefer Flow for maintainable declarative automation and straightforward orchestration. Use Apex for complex bulk logic, advanced transaction control, reusable domain services or capabilities Flow cannot safely express. Avoid duplicate automation and define ownership/order.</p></details></div>
+<div class="qa"><details><summary>Q14. How do you promote metadata across environments?</summary><p>Version-controlled source, validated CI pipeline, dependency-aware deployment, automated tests, secrets separated from metadata, approvals, environment-specific configuration, and post-deploy smoke/health checks.</p></details></div>
+<div class="qa"><details><summary>Q15. What is the difference between a release update and a seasonal feature?</summary><p>A seasonal feature is a release capability; a release update is a targeted change to behavior/security/performance that may require admin testing and activation by a deadline. Track both in Setup and official notes.</p></details></div>
+<div class="qa"><details><summary>Q16. How do you design backup and recovery?</summary><p>Define RPO/RTO, scope and retention, independent protection, restore testing, ownership, audit, and recovery runbooks. Backup does not replace data governance, source control, or disaster-recovery testing.</p></details></div>
+<div class="qa"><details><summary>Q17. What should be evaluated before enabling a new Setup AI assistant?</summary><p>Permission model, supported actions, auditability, data exposure, prompt/context boundaries, accuracy, human confirmation, beta limitations and rollback. Treat suggestions as untrusted until validated.</p></details></div>
+<div class="qa"><details><summary>Q18. How do you handle public Experience Cloud data?</summary><p>Classify public vs private objects/fields, review guest-user access and sharing, test unauthenticated paths, use safe query patterns, sanitize user content, and continuously audit site access after releases.</p></details></div>
+<div class="qa"><details><summary>Q19. What is the value of release note “changes” sections?</summary><p>They capture corrections or additions made after initial publication. Review them before finalizing test plans; release notes can evolve and feature availability may change.</p></details></div>
+<div class="qa"><details><summary>Q20. How do you answer a release maintenance question reliably?</summary><p>State the feature’s purpose, availability status, prerequisite/setup, permission/security impact, operational trade-off, and the correct action for the stated scenario. Don’t rely only on feature names or memorized marketing text.</p></details></div>
+</div></section>
+<section id="plan"><h2>6. 7-session catch-up plan</h2><ol>
+<li>Winter ’26: Setup, Flow, API, security, Shield/Data Detect; complete architect maintenance module.</li>
+<li>Spring ’26: Experience Cloud/LWR, mobile, connected apps, privacy; complete Platform Administrator maintenance badge.</li>
+<li>Summer ’26: release notes filtered to Automation, Security, Development, Data/AI; compare GA vs beta.</li>
+<li>Winter ’27: review current release overview, note all org-specific release updates and feature activation.</li>
+<li>Architect drill: integration, identity, sharing, deployment, data architecture, observability.</li>
+<li>Admin drill: Flow fault paths, permissions, reports/list views, data quality, change management.</li>
+<li>Take official Trailhead maintenance challenges; verify Trailblazer certification status and deadlines.</li>
+</ol>
+<p><a href="https://trailhead.salesforce.com/content/learn/trails/maintain-your-salesforce-certifications" target="_blank">Open official maintenance Trail</a> · <a href="https://help.salesforce.com/s/articleView?id=005298922&language=en_US&type=1" target="_blank">Official maintenance schedule and deadlines</a></p>
+</section>
+<footer>Prepared for study, not a substitute for the official release notes or certification challenge. Verify org-specific availability, licenses, permissions, and the published maintenance schedule.</footer>
+</main>
+<script>function filterQA(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#questions .qa').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)?'':'none')}</script>
+</body></html>
